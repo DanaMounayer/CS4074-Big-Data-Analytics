@@ -18,7 +18,7 @@ A **federated learning** extension trains models locally per hospital and aggreg
 ## Repository Structure
 
 ```
-CS4074-Big-Data-Analytics-Project/
+project/
 │
 ├── data/
 │   ├── heart.csv                 # Raw UCI Heart Disease data (303 records)
@@ -47,7 +47,6 @@ CS4074-Big-Data-Analytics-Project/
 │   └── Big_Data_Analytics_Report.pdf           # Final project report
 │
 ├── requirements.txt
-├── LICENSE
 └── README.md
 ```
 
@@ -84,8 +83,8 @@ Source: [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/dataset
 
 ```bash
 # 1. Clone
-git clone https://github.com/DanaMounayer/CS4074-Big-Data-Analytics-Project.git
-cd CS4074-Big-Data-Analytics-Project
+git clone https://github.com/DanaMounayer/CS4074-Big-Data-Analytics.git
+cd CS4074-Big-Data-Analytics/project
 
 # 2. Create virtual environment
 python3 -m venv venv
@@ -107,7 +106,7 @@ jupyter notebook notebooks/Final_System_Demo.ipynb
 Run all cells in order. The notebook walks through every stage with explanations.
 
 ### Option B — Run pipeline scripts individually
-Run these from the repository root.
+Run these from the `project/` folder.
 ```bash
 # Step 1: Preprocess data
 python3 src/preprocessing.py
