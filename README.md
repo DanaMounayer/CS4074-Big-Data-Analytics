@@ -18,27 +18,36 @@ A **federated learning** extension trains models locally per hospital and aggreg
 ## Repository Structure
 
 ```
-CS4074-heart-disease-bigdata/
+CS4074-Big-Data-Analytics-Project/
 │
 ├── data/
-│   ├── cleaned.csv               # Full preprocessed UCI dataset (297 records)
-│   ├── hospital1.csv             # Hospital A partition (99 records)
-│   ├── hospital2.csv             # Hospital B partition (99 records)
-│   └── hospital3.csv             # Hospital C partition (99 records)
+│   ├── heart.csv                 # Raw UCI Heart Disease data (303 records)
+│   ├── cleaned.csv               # Preprocessed dataset (297 records)
+│   ├── hospital1.csv             # Hospital A partition (89 records)
+│   ├── hospital2.csv             # Hospital B partition (89 records)
+│   ├── hospital3.csv             # Hospital C partition (119 records)
+│   └── adversarial_data.csv      # Copy of cleaned.csv with injected noise, label flips and missing values
+│
+├── src/
+│   ├── preprocessing.py          # Cleans heart.csv into cleaned.csv
+│   ├── split_hospitals.py        # Splits cleaned.csv 30/30/40 into 3 hospital partitions
+│   └── adversarial_simulation.py # Builds adversarial_data.csv
 │
 ├── spark/
+│   ├── spark_pipeline.py         # Loads and unions the 3 hospital partitions in Spark
 │   ├── spark_ml.py               # Spark MLlib Logistic Regression pipeline
 │   └── spark_adversarial_ml.py   # Adversarial testing with Spark ML
 │
-├── src/
-│   ├── preprocessing.py          # Data cleaning and StandardScaler normalisation
-│   └── split_hospitals.py        # Splits cleaned.csv into 3 hospital partitions
+├── notebooks/
+│   ├── Final_System_Demo.ipynb                 # Complete end-to-end demo
+│   ├── KafkaStreaming_federatedLearning.ipynb  # Kafka simulation + federated learning
+│   └── heart_disease_federated_learning.ipynb  # Federated learning (FedAvg, 5 rounds)
 │
-├── Final_System_Demo.ipynb                  # Complete end-to-end demo notebook
-├── KafkaStreaming_federatedLearning.ipynb   # Kafka simulation + federated learning
-├── heart_disease_federated_learning.ipynb  # Federated learning (FedAvg, 5 rounds)
+├── docs/
+│   └── Big_Data_Analytics_Report.pdf           # Final project report
 │
 ├── requirements.txt
+├── LICENSE
 └── README.md
 ```
 
@@ -66,6 +75,7 @@ CS4074-heart-disease-bigdata/
 | `target` | **0 = No Disease, 1 = Disease** |
 
 **Class distribution:** 160 healthy (53.9%) · 137 disease (46.1%)  
+The full report is in [`docs/Big_Data_Analytics_Report.pdf`](docs/Big_Data_Analytics_Report.pdf).  
 Source: [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/datasets/Heart+Disease)
 
 ---
@@ -74,8 +84,8 @@ Source: [UCI Machine Learning Repository](https://archive.ics.uci.edu/ml/dataset
 
 ```bash
 # 1. Clone
-git clone https://github.com/DanaMounayer/CS4074-heart-disease-bigdata.git
-cd CS4074-heart-disease-bigdata
+git clone https://github.com/DanaMounayer/CS4074-Big-Data-Analytics-Project.git
+cd CS4074-Big-Data-Analytics-Project
 
 # 2. Create virtual environment
 python3 -m venv venv
@@ -92,11 +102,12 @@ pip install -r requirements.txt
 
 ### Option A — Full demo notebook (recommended)
 ```bash
-jupyter notebook Final_System_Demo.ipynb
+jupyter notebook notebooks/Final_System_Demo.ipynb
 ```
 Run all cells in order. The notebook walks through every stage with explanations.
 
 ### Option B — Run pipeline scripts individually
+Run these from the repository root.
 ```bash
 # Step 1: Preprocess data
 python3 src/preprocessing.py
@@ -104,16 +115,19 @@ python3 src/preprocessing.py
 # Step 2: Split into hospital partitions
 python3 src/split_hospitals.py
 
-# Step 3: Train Spark ML model
+# Step 3 (optional): Build the adversarial dataset
+python3 src/adversarial_simulation.py
+
+# Step 4: Train Spark ML model
 python3 spark/spark_ml.py
 
-# Step 4: Adversarial testing
+# Step 5: Adversarial testing
 python3 spark/spark_adversarial_ml.py
 ```
 
 ### Option C — Federated learning
 ```bash
-jupyter notebook heart_disease_federated_learning.ipynb
+jupyter notebook notebooks/heart_disease_federated_learning.ipynb
 ```
 
 ---
